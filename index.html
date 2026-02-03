@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Sakshi ❤️</title>
+<style>
+body{
+  margin:0;height:100vh;overflow:hidden;
+  background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Courier New',monospace;color:#ffdede;
+}
+.container{
+  background:rgba(0,0,0,.7);padding:22px;border-radius:18px;
+  width:92%;max-width:680px;text-align:center;z-index:2;
+}
+h2{margin:6px 0 10px}
+#countdown{color:#ffb3c6;margin-bottom:10px}
+pre{text-align:left;white-space:pre-wrap;line-height:1.6;font-size:15px}
+.btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+button{
+  padding:10px 18px;border:none;border-radius:22px;
+  background:#ff4e50;color:#fff;font-size:15px;cursor:pointer
+}
+button:hover{transform:scale(1.06)}
+#final{margin-top:14px;font-size:19px}
+#shayari{margin-top:12px;font-size:18px;display:none}
+#qrWrap{display:none;margin-top:12px}
+#qrWrap img{width:180px;border-radius:10px;background:#fff;padding:8px}
+.heart{position:absolute;bottom:-10px;opacity:.75;animation:float 6s linear infinite}
+@keyframes float{to{transform:translateY(-100vh);opacity:0}}
+</style>
+</head>
+
+<body>
+
+<audio autoplay loop>
+  <source src="https://pagalworld.com.se/files/download/type/128/id/7062" type="audio/mpeg">
+</audio>
+
+<div class="container">
+  <h2>Valentine Week Love Algorithm ❤️</h2>
+  <div id="countdown"></div>
+
+  <pre id="code"></pre>
+
+  <div class="btns">
+    <button onclick="showLove()">Run Code ▶️</button>
+    <button onclick="toggleShayari()">Shayari Mode 📝</button>
+    <button onclick="showQR()">Scan Me 💝</button>
+  </div>
+
+  <div id="final"></div>
+
+  <div id="shayari">
+    <p>
+      <b>Sakshi Rajput ❤️</b><br>
+      Tum meri zindagi ka wo code ho,<br>
+      jisme koi bug nahi… sirf pyaar hai.<br>
+      Har din tumhare saath run karna chahta hoon,<br>
+      forever loop me ♾️
+    </p>
+  </div>
+
+  <div id="qrWrap">
+    <p>Scan this QR ❤️</p>
+    <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=https://your-secret-link-here" alt="QR">
+  </div>
+</div>
+
+<script>
+const text=`
+valentine_week = [
+  "Rose Day 🌹","Propose Day 💍","Chocolate Day 🍫",
+  "Teddy Day 🧸","Promise Day 🤞","Hug Day 🤗",
+  "Kiss Day 💋","Valentine’s Day ❤️"
+]
+
+for day in valentine_week:
+
+  if day == "Rose Day 🌹":
+    print("Sakshi Rajput, this rose is for you 🌹")
+
+  elif day == "Propose Day 💍":
+    print("I choose you, Sakshi. Always. 💍")
+
+  elif day == "Chocolate Day 🍫":
+    print("You are sweeter than any chocolate 🍫")
+
+  elif day == "Teddy Day 🧸":
+    print("Imagine my arms around you 🧸")
+
+  elif day == "Promise Day 🤞":
+    print("I promise to stand by you 🤞")
+
+  elif day == "Hug Day 🤗":
+    print("A warm hug, tight and forever 🤗")
+
+  elif day == "Kiss Day 💋":
+    print("A silent kiss, full of love 💋")
+
+  elif day == "Valentine’s Day ❤️":
+    print("You are my favorite algorithm ❤️")
+
+print("Final Output: My heart = Sakshi Rajput ♾️")
+`;
+let i=0; (function type(){ if(i<text.length){
+  document.getElementById("code").innerHTML+=text.charAt(i++);
+  setTimeout(type,28);} })();
+
+function showLove(){
+  document.getElementById("final").innerHTML=
+  "Sakshi Rajput ❤️<br>Will you be my Valentine?<br>Not just today… but for every Valentine of my life 💍";
+}
+function toggleShayari(){
+  const s=document.getElementById("shayari");
+  s.style.display=s.style.display==="none"?"block":"none";
+}
+function showQR(){
+  document.getElementById("qrWrap").style.display="block";
+}
+
+const target=new Date("February 14, 2026 00:00:00").getTime();
+setInterval(()=>{
+  const d=target-Date.now();
+  document.getElementById("countdown").innerHTML=d>0
+   ? `⏳ Valentine’s Day in ${Math.floor(d/86400000)} days ${Math.floor(d/3600000)%24} hrs ${Math.floor(d/60000)%60} mins`
+   : "❤️ It’s Valentine’s Day ❤️";
+},1000);
+
+setInterval(()=>{
+  const h=document.createElement("div");
+  h.className="heart"; h.innerHTML="❤️";
+  h.style.left=Math.random()*100+"vw";
+  h.style.fontSize=(15+Math.random()*20)+"px";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),6000);
+},400);
+</script>
+
+</body>
+</html>
